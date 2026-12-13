@@ -2,18 +2,31 @@
 
 Turn an Android phone or tablet into an extra Linux monitor over Bluetooth Classic. Move a window onto the extra desktop and keep your keyboard and mouse on the computer. No Wi-Fi or USB connection is needed to stream.
 
-**Closed test · 0.5.0** · The companion requires the Display Shark Android app from Google Play. The Linux download alone cannot receive a display. This test build has no ads or purchases.
+**Closed test · 0.5.0** · The companion requires the Display Shark Android app. The Linux download alone cannot receive a display. This test build has no ads or purchases.
 
-[Download for Ubuntu 24.04 x86-64](https://github.com/Daxiongmao87/display-shark-downloads/releases/download/v0.5.0/display-shark-linux-x86_64.tar.gz) · [Privacy policy](https://daxiongmao87.github.io/display-shark-downloads/privacy.html)
+[Download for Ubuntu 24.04 x86-64](https://github.com/Daxiongmao87/display-shark-downloads/releases/download/v0.5.0/display-shark-linux-x86_64-r2.tar.gz) · [Privacy policy](https://daxiongmao87.github.io/display-shark-downloads/privacy.html)
+
+If you downloaded the original Linux archive, replace it with revision 2. It addresses a crash when reconnecting.
+
+## Choose your Android app
+
+- **Android 7 and newer** — Use the Google Play closed test when available. The installer check requires Google Play.
+- **Android 5 and 6 only** — [Download the signed legacy APK](https://github.com/Daxiongmao87/display-shark-downloads/releases/download/v0.5.0/Display-Shark-0.5.0-legacy.apk). This separate app receives updates manually. Its installation does not count toward Play testing. Installation and startup were checked in Android 5 and 6 emulators. Bluetooth streaming on those versions is untested.
+
+To check the legacy APK on Linux before transferring it to Android, run the command below. Install only if it reports OK. If Android requires permission to install from outside Play, disable that permission again after installation.
+
+```sh
+echo 'e5f12efd486866b96cb952486954ad222be485a54ec0b638ae75f86af1476aa8  Display-Shark-0.5.0-legacy.apk' | sha256sum -c -
+```
 
 ## Set up Linux
 
 Use Ubuntu 24.04 with GNOME on Wayland, Python 3.12, PipeWire and Bluetooth Classic. Other desktops and releases are untested. Quit Display Shark before upgrading. From the download directory, verify the file, install dependencies and run the installer as your normal user.
 
 ```sh
-echo 'ff10298c731fb77adb061fd90fc0bd1487666df0f085a1d6d4113392d5f7d806  display-shark-linux-x86_64.tar.gz' | sha256sum -c -
+echo '23c6460fcac03edba2ecbfefcf793b9e91b0982116737c92ed8beb30cf314c4d  display-shark-linux-x86_64-r2.tar.gz' | sha256sum -c -
 sudo apt install bluez pipewire python3-gi python3-dbus python3-numpy python3-venv gir1.2-gtk-3.0 libayatana-appindicator3-1 gnome-control-center
-tar -xzf display-shark-linux-x86_64.tar.gz
+tar -xzf display-shark-linux-x86_64-r2.tar.gz
 cd display-shark
 bash scripts/install
 ~/.local/bin/display-shark
